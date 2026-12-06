@@ -81,15 +81,11 @@ namespace NearAndFarScience
 
                             if (Math.Abs(above_ring) <= planetData.ring.thickness / 2)
                             {
-                                double altitude_to_velocity(double altitude)
-                                {
-                                    // acc = GM / r^2
-                                    // acc = v^2 / r   -->   v = sqrt(acc *r)
-                                    //v = sqrt(GM / r)
-                                    return Math.Sqrt(instance.vessel.mainBody.gravParameter / relative_position.magnitude);
-                                }
+                                // acc = GM / r^2
+                                // acc = v^2 / r   -->   v = sqrt(acc *r)
+                                //v = sqrt(GM / r)
+                                double asteroid_velocity =  Math.Sqrt(instance.vessel.mainBody.gravParameter / relative_position.magnitude);
 
-                                double asteroid_velocity = altitude_to_velocity(relative_position.magnitude);
                                 Vector3d asteroid_velocity_vector = Vector3d.Cross(relative_position, normal).normalized * asteroid_velocity;
                                 Vector3d vessel_velocity_vector = instance.vessel.obt_velocity;
 
