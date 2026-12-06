@@ -1,0 +1,8 @@
+C:\Users\liamo\source\repos\FarAndNearScience\FarAndNearScience\bin\Debug\FarAndNearScience.dll
+C:\Users\liamo\source\repos\FarAndNearScience\FarAndNearScience\bin\Debug\FarAndNearScience.pdb
+C:\Users\liamo\source\repos\FarAndNearScience\FarAndNearScience\obj\Debug\FarAndNearScience.csproj.AssemblyReference.cache
+C:\Users\liamo\source\repos\FarAndNearScience\FarAndNearScience\obj\Debug\FarAndNearScience.csproj.CoreCompileInputs.cache
+C:\Users\liamo\source\repos\FarAndNearScience\FarAndNearScience\obj\Debug\FarAndNearScience.dll
+C:\Users\liamo\source\repos\FarAndNearScience\FarAndNearScience\obj\Debug\FarAndNearScience.pdb
+C:\Users\liamo\source\repos\FarAndNearScience\FarAndNearScience\bin\Debug\0Harmony.dll
+C:\Users\liamo\source\repos\FarAndNearScience\FarAndNearScience\obj\Debug\FarAndNearScience.csproj.CopyComplete
