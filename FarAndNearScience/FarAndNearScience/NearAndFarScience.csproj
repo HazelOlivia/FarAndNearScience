@@ -84,7 +84,6 @@
     <Compile Include="ModuleScienceExperimentDichotomy.cs" />
     <Compile Include="NearAndFarPatch.cs" />
     <Compile Include="NearAndFarSettings.cs" />
-    <Compile Include="ModuleFarAndNearScienceExperiment.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

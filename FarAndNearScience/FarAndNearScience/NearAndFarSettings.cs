@@ -15,6 +15,8 @@ namespace NearAndFarScience
     }
     public class Ring
     {
+        public float inclination = 0;
+        public float LAN = 0;
         public float altMin = 0;
         public float altMax = 0;
         public float thickness = 0;
@@ -99,6 +101,8 @@ namespace NearAndFarScience
                     {
                         Ring ring = new Ring();
 
+                        RingNodes[0].TryGetValue("inclination", ref ring.inclination);
+                        RingNodes[0].TryGetValue("LAN", ref ring.LAN);
                         RingNodes[0].TryGetValue("altMin", ref ring.altMin);
                         RingNodes[0].TryGetValue("altMax", ref ring.altMax);
                         RingNodes[0].TryGetValue("thickness", ref ring.thickness);

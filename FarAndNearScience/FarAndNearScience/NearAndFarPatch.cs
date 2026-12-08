@@ -74,20 +74,26 @@ namespace NearAndFarScience
                         double distance = (vessel_pos - body_pos).magnitude;
                         if (planetData.ring.altMin < distance && distance < planetData.ring.altMax)
                         {
-                            Vector3d normal = Vector3.up; // should be computable from config but I haven't set that up
-                            Vector3d relative_position = vessel_pos - body_pos;
+                            // Convert from rotating Unity world space to KSP's fixed inertial space
+                            Vector3d relative_pos_inertial = QuaternionD.Inverse(Planetarium.fetch.rotation) * (vessel_pos - body_pos);
 
-                            double above_ring = Vector3d.Dot(normal, relative_position);
+                            // In KSP's inertial frame (Planetarium.right = LAN 0, Planetarium.up = North)
+                            // Rotating around the Ascending Node (which is at angle LAN from Planetarium.right) by -inclination:
+                            QuaternionD lanRot = QuaternionD.AngleAxis(-planetData.ring.LAN, Vector3d.up);
+                            Vector3d ascendingNode = lanRot * Vector3d.right;
+                            Vector3d normal = QuaternionD.AngleAxis(-planetData.ring.inclination, ascendingNode) * Vector3d.up;
+
+                            double above_ring = Vector3d.Dot(normal, relative_pos_inertial);
 
                             if (Math.Abs(above_ring) <= planetData.ring.thickness / 2)
                             {
                                 // acc = GM / r^2
                                 // acc = v^2 / r   -->   v = sqrt(acc *r)
                                 //v = sqrt(GM / r)
-                                double asteroid_velocity =  Math.Sqrt(instance.vessel.mainBody.gravParameter / relative_position.magnitude);
+                                double asteroid_velocity =  Math.Sqrt(instance.vessel.mainBody.gravParameter / distance);
 
-                                Vector3d asteroid_velocity_vector = Vector3d.Cross(relative_position, normal).normalized * asteroid_velocity;
-                                Vector3d vessel_velocity_vector = instance.vessel.obt_velocity;
+                                Vector3d asteroid_velocity_vector = Vector3d.Cross(relative_pos_inertial, normal).normalized * asteroid_velocity;
+                                Vector3d vessel_velocity_vector = QuaternionD.Inverse(Planetarium.fetch.rotation) * instance.vessel.obt_velocity;
 
                                 if ((asteroid_velocity_vector - vessel_velocity_vector).magnitude > planetData.ring.HighLowSpeedCutoff)
                                      situation = ExperimentSituations.InRingHighSpeed;
@@ -138,13 +144,13 @@ namespace NearAndFarScience
                 ScienceData[] dataList = instance.GetData();
                 for (int j = 0; j < dataList.Length; j++)
                 {
-                    RewriteScienceData(instance, dataList[j], situation, validDichotomys1.ToArray(), planetData);
+                    RewriteScienceData(instance, dataList[j], situation, validDichotomys1.ToArray());
                 }
                 yield break;
             }
         }
 
-        private static void RewriteScienceData(ModuleScienceExperiment instance, ScienceData data, ExperimentSituations situation, FaceData[] Dichotomys, PlanetData planetData)
+        private static void RewriteScienceData(ModuleScienceExperiment instance, ScienceData data, ExperimentSituations situation, FaceData[] Dichotomys)
         {
             string bodyName = instance.vessel.mainBody.bodyName;
 

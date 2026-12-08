@@ -3,3 +3,8 @@ C:\Users\liamo\source\repos\FarAndNearScience\FarAndNearScience\bin\Debug\FarAnd
 C:\Users\liamo\source\repos\FarAndNearScience\FarAndNearScience\obj\Debug\NearAndFarScience.csproj.CoreCompileInputs.cache
 C:\Users\liamo\source\repos\FarAndNearScience\FarAndNearScience\obj\Debug\FarAndNearScience.dll
 C:\Users\liamo\source\repos\FarAndNearScience\FarAndNearScience\obj\Debug\FarAndNearScience.pdb
+C:\Users\liamo\Desktop\GitHub\FarAndNearScience\FarAndNearScience\FarAndNearScience\bin\Debug\FarAndNearScience.dll
+C:\Users\liamo\Desktop\GitHub\FarAndNearScience\FarAndNearScience\FarAndNearScience\bin\Debug\FarAndNearScience.pdb
+C:\Users\liamo\Desktop\GitHub\FarAndNearScience\FarAndNearScience\FarAndNearScience\obj\Debug\NearAndFarScience.csproj.CoreCompileInputs.cache
+C:\Users\liamo\Desktop\GitHub\FarAndNearScience\FarAndNearScience\FarAndNearScience\obj\Debug\FarAndNearScience.dll
+C:\Users\liamo\Desktop\GitHub\FarAndNearScience\FarAndNearScience\FarAndNearScience\obj\Debug\FarAndNearScience.pdb
